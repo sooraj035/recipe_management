@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+
+{% block content %}
+    <div class="container mt-5 p-5 text-center">
+        <h2>Home</h2>
+        {% if user.is_authenticated %}
+        {{user.username}}
+        {% else %}
+        <p>Welcome, Guest!</p>
+        {% endif %}
+    </div>
+{% endblock %}

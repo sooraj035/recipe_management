@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{%load static%}
+
+{% block content %}
+    <div class="container mt-5 p-5 text-center w-25">
+        <h2>Recipes list</h2>
+          <ol>
+            {% for recipe in forms %}
+
+                <li><a href="{% url 'app1:recipedetails' recipe.id %}">{{ recipe }}</a></li>
+
+            {% endfor %}
+          </ol>
+    </div>
+{% endblock %}

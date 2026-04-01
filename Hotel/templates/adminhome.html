@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5 p-5 text-center  ">
+
+
+<h2>AdminHome page</h2>
+    {% if user.is_superuser %}
+        {{user.username}}
+        <p>Welcome, Admin!</p>
+        {% endif %}
+
+</div>
+{% endblock %}

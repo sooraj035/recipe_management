@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+
+{% block content %}
+    <div class="container mt-3 p-4 text-center w-75">
+        <h2>Recipe details</h2>
+        <table class="table custom-table mt-5 ">
+
+       <tr>
+    <td colspan="2" class="p-0">
+        {% if recipe.image %}
+            <img src="{{ recipe.image.url }}" style="width:100%; height:450px; object-fit:cover; display:block;">
+        {% endif %}
+    </td>
+</tr>
+            <tr>
+    <td colspan="2" class="text-center fst-italic mt-2">
+        {{ recipe.cuisine }} | {{ recipe.meal_type }}
+    </td>
+</tr>
+            <tr>
+               <th>Recipe</th>
+
+                    <td class="fw-bold">
+                        {{ recipe.recipe_name }}</td>
+                </tr>
+
+            <tr>
+               <th>Ingredients</th>
+                <td>{{ recipe.ingredients }}</td>
+                </tr>
+
+            <tr>
+               <th>Instruction</th>
+                 <td>{{ recipe.instruction }}</td>
+            </tr>
+
+            <tr>
+             <td>Review</td>
+            <td>
+    {% for r in recipe.review_set.all %}
+        <div class="border p-2 mb-2 text-start">
+            <b>{{r.user}}</b>
+            <b>Rating:</b> {{ r.rating }} <br>
+            <b>Comment:</b> {{ r.comment }}
+        </div>
+    {% endfor %}
+            </td>
+            </tr>
+
+        </table>
+
+
+    {% if user.is_authenticated and not user.is_superuser %}
+    <div class="d-flex justify-content-center mt-3">
+        <a href="{% url 'app1:addreview' recipe.id %}" class="btn btn-success">Add Review</a>
+    </div>
+{% endif %}
+
+
+
+    </div>
+{% endblock %}
